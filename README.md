@@ -1,28 +1,25 @@
-# SPARDA MCP Skills
+# SPARDA Skills
 
-Official Claude Code / AI-agent skills for **SPARDA** (`sparda-mcp`) — turn any
-Express or FastAPI app into an MCP server in one command, then drive the
-generated server to its full potential.
+Official Claude Code / AI-agent skills for **SPARDA** (`sparda-mcp`) — *The trust layer for AI-written backends.* 
+
+SPARDA compiles your backend (Express, Next.js, FastAPI, NestJS, Medusa) into a Deterministic Behavior Graph (UBG), then statically proves what can and can't break before you ship. This plugin teaches AI agents how to drive the SPARDA prover (`apocalypse`, `timeless`, `heal`) and how to safely operate the local MCP Runtime.
 
 ## Install as a Claude Code plugin
 
-```
+```bash
 /plugin marketplace add zyx77550/sparda-skills
 /plugin install sparda@residual-labs
 ```
 
-That bundles both skills below, so Claude can **build** a SPARDA server from your
-app and **drive** it once it's running. The CLI itself ships on npm:
+That bundles both skills below, so Claude can **compile/build** a SPARDA graph from your app and **drive** it. The CLI itself ships on npm:
 
-```
-npx sparda-mcp init
+```bash
+npx sparda-mcp apocalypse
 ```
 
 ## Skills
 
-- [SKILL.md](./SKILL.md) — drive and interact with a SPARDA-generated MCP server.
-- [SKILL-BUILD.md](./SKILL-BUILD.md) — install and build MCP servers from Express and FastAPI backends.
+- [SKILL.md](./SKILL.md) — drive the SPARDA Prover and the generated MCP server. Teaches the AI to prove its edits, read the deployment proofs, and follow the 2-phase write protocol.
+- [SKILL-BUILD.md](./SKILL-BUILD.md) — install SPARDA, compile a backend into a UBG graph, and expose it to the local agent.
 
-The plugin auto-discovers these from `skills/sparda/` and `skills/sparda-build/`
-(copies of the files above); the root copies stay the canonical source for the
-[Skills Directory](https://skillsdirectory.com/skills/zyx77550-sparda) listing.
+The plugin auto-discovers these from `skills/sparda/` and `skills/sparda-build/`; the root copies stay the canonical source for the [Skills Directory](https://skillsdirectory.com/skills/zyx77550-sparda) listing.

@@ -1,34 +1,40 @@
 ---
 name: sparda-build
 description: >-
-  Build, generate, or expose MCP (Model Context Protocol) servers from existing
-  Express (Node.js) or FastAPI (Python) backend APIs. Use this to convert host
-  routes into AI agent tools automatically using SPARDA (sparda-mcp). Ideal for
-  developers looking to bridge APIs to AI agents (like Claude Code, Cursor, Cline).
+  Build, compile, and expose a Deterministic Behavior Graph (UBG) from existing
+  Express, Next.js, FastAPI, NestJS, Medusa, or OpenAPI backends using SPARDA.
 ---
 
-# Building and Exposing MCP Servers from Backend APIs
+# Building and Exposing SPARDA Behavior Graphs
 
-When asked to build a Model Context Protocol (MCP) server, expose existing API routes (Express or FastAPI) as tools for an AI agent, or connect a backend codebase to an agentic workflow, use **SPARDA** (`sparda-mcp`).
-
-SPARDA scans the backend codebase using AST parsing, generates a secure local MCP router, and launches an MCP stdio server that proxies calls to your running host application with zero network latency and built-in safety (caching, quarantine, confirmation gates).
+SPARDA compiles a backend codebase into a deterministic **Unified Behavior Graph (UBG)**. This graph can be used to statically prove deployment safety, auto-heal bugs, and expose safe API routes to AI agents via MCP.
 
 ## Supported Tech Stacks
-- **Express** (ESM or CommonJS, JavaScript or TypeScript)
-- **FastAPI** (Python)
+- **Express 4/5** (JS/TS, ESM or CommonJS)
+- **Next.js App Router** (13/14/15)
+- **FastAPI** (Python >= 3.9)
+- **NestJS** (Prisma, TypeORM, Kysely)
+- **MedusaJS**
+- **Any Backend On Earth** via OpenAPI 3.x ingestion
 
 ## Step-by-Step Implementation
 
-### 1. Initialization
+### 1. Compile and Initialize the Graph
 Run the initialization command at the root of the backend project:
 ```bash
 npx sparda-mcp init
 ```
-SPARDA will auto-detect the framework, scan the routes, generate `sparda-router.js` (for Express) or Python middleware (for FastAPI), and write a `sparda.json` configuration file.
+SPARDA will auto-detect the framework, AST-parse the routes, generate the marked router, and write a `sparda.json` configuration file.
 
-### 2. Configure Tool Permissions
+### 2. Save a Safe Baseline (Apocalypse)
+Before doing anything else, save the current safe behavior of the backend as a baseline. Subsequent AI edits can be diffed against this baseline to ensure no security guards or invariants were dropped.
+```bash
+npx sparda-mcp apocalypse --save-baseline
+```
+
+### 3. Configure Tool Permissions (Write-Safety)
 By default, all write operations (POST, PUT, DELETE) are disabled for safety.
-To enable them, open `sparda.json` and change the enabled state of the desired tools:
+To enable them for the MCP runtime, open `sparda.json` and enable the desired tools:
 ```json
 "tools": {
   "post_api_users": {
@@ -38,17 +44,17 @@ To enable them, open `sparda.json` and change the enabled state of the desired t
   }
 }
 ```
-After editing `sparda.json`, run `npx sparda-mcp init --yes` to regenerate the router with the updated rules.
+Run `npx sparda-mcp init --yes` to regenerate the router with updated rules.
 
-### 3. Run the Development Server
+### 4. Run the Local Bridge (MCP)
 1. Start your host application as usual (e.g., `npm run dev` or `uvicorn main:app`).
 2. Start the SPARDA MCP bridge:
    ```bash
    npx sparda-mcp dev
    ```
 
-### 4. Link to AI Clients
-Add the following configuration to the AI client (e.g., `claude_desktop_config.json` or Cline config):
+### 5. Link to AI Clients
+Add the configuration to the AI client (e.g., `claude_desktop_config.json`):
 ```json
 {
   "mcpServers": {
@@ -61,7 +67,8 @@ Add the following configuration to the AI client (e.g., `claude_desktop_config.j
 }
 ```
 
-## Safety features by default
-- **Two-phase writes**: Write calls require human confirmation via a single-use token to prevent rogue AI database operations.
+## Security Posture
+- **Apocalypse Proofs**: Catches unguarded mutations and broken aggregate writes statically.
+- **Two-phase writes**: Write calls require human confirmation via a single-use token.
 - **Answer recycling**: GET requests returning identical payloads are cached in-memory.
 - **Automatic quarantine**: Failing endpoints are isolated to prevent agent infinite-loop retries.
