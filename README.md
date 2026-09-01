@@ -7,7 +7,7 @@ SPARDA compiles your backend (Express, Next.js, FastAPI, NestJS, Medusa) into a 
 ## Install as a Claude Code plugin
 
 ```bash
-/plugin marketplace add zyx77550/sparda-skills
+/plugin marketplace add zakariagharzouli/sparda-skills
 /plugin install sparda@residual-labs
 ```
 
@@ -22,4 +22,4 @@ npx sparda-mcp apocalypse
 - [SKILL.md](./SKILL.md) — drive the SPARDA Prover and the generated MCP server. Teaches the AI to prove its edits, read the deployment proofs, and follow the 2-phase write protocol.
 - [SKILL-BUILD.md](./SKILL-BUILD.md) — install SPARDA, compile a backend into a UBG graph, and expose it to the local agent.
 
-The plugin auto-discovers these from `skills/sparda/` and `skills/sparda-build/`; the root copies stay the canonical source for the [Skills Directory](https://skillsdirectory.com/skills/zyx77550-sparda) listing.
+The plugin auto-discovers these from `skills/sparda/` and `skills/sparda-build/`; the root copies stay the canonical source for the [Skills Directory](https://skillsdirectory.com/skills/zakariagharzouli-sparda) listing.
