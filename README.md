@@ -23,3 +23,11 @@ npx sparda-mcp apocalypse
 - [SKILL-BUILD.md](./SKILL-BUILD.md) — install SPARDA, compile a backend into a UBG graph, and expose it to the local agent.
 
 The plugin auto-discovers these from `skills/sparda/` and `skills/sparda-build/`; the root copies stay the canonical source for the [Skills Directory](https://skillsdirectory.com/skills/zakariagharzouli-sparda) listing.
+
+## Maker
+
+sparda-skills is maintained by [Residual Labs](https://residual-labs.fr/sparda), an engineering lab based in Moissy-Cramayel, France.
+Residual Labs also builds custom business software and tested AI automations for small and mid-sized companies:
+[logiciel métier sur mesure](https://residual-labs.fr/logiciel-metier-sur-mesure) ·
+[automatisation IA en Seine-et-Marne](https://residual-labs.fr/automatisation-ia-seine-et-marne).
+
